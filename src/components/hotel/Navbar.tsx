@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, MessageCircle } from 'lucide-react';
 
 const navLinks = [
   { label: 'About', href: '#about' },
@@ -79,18 +79,17 @@ export default function Navbar() {
                 </button>
               ))}
               <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleLinkClick('#contact');
-                }}
-                className="px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide uppercase transition-all duration-300 hover:shadow-lg hover:shadow-gold/20"
+                href={`https://wa.me/918238599999?text=${encodeURIComponent('Hello Hotel Holiston! I would like to book a room. Please share availability. Thank you!')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide uppercase transition-all duration-300 hover:shadow-lg hover:shadow-gold/20"
                 style={{
                   fontFamily: 'var(--font-jost)',
-                  background: 'linear-gradient(135deg, #C9A84C, #E4C56A)',
-                  color: '#4A0E0E',
+                  background: 'linear-gradient(135deg, #25D366, #128C7E)',
+                  color: '#FFFFFF',
                 }}
               >
+                <MessageCircle size={16} />
                 Book Now
               </a>
             </div>
@@ -128,18 +127,17 @@ export default function Navbar() {
             </button>
           ))}
           <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleLinkClick('#contact');
-            }}
-            className="mt-4 px-8 py-3 rounded-full text-base font-semibold tracking-wide uppercase transition-all duration-300"
+            href={`https://wa.me/918238599999?text=${encodeURIComponent('Hello Hotel Holiston! I would like to book a room. Please share availability. Thank you!')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 mt-4 px-8 py-3 rounded-full text-base font-semibold tracking-wide uppercase transition-all duration-300"
             style={{
               fontFamily: 'var(--font-jost)',
-              background: 'linear-gradient(135deg, #C9A84C, #E4C56A)',
-              color: '#4A0E0E',
+              background: 'linear-gradient(135deg, #25D366, #128C7E)',
+              color: '#FFFFFF',
             }}
           >
+            <MessageCircle size={20} />
             Book Now
           </a>
         </div>

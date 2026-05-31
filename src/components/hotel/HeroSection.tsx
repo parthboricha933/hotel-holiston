@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronDown, Users, BedDouble, Clock } from 'lucide-react';
+import { ChevronDown, Users, BedDouble, Clock, MessageCircle } from 'lucide-react';
 
 export default function HeroSection() {
   return (
@@ -53,18 +53,17 @@ export default function HeroSection() {
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fadeUp-delay-3">
           <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="px-8 py-4 rounded-full text-base font-semibold tracking-wide uppercase transition-all duration-300 hover:shadow-lg hover:shadow-gold/30 hover:scale-105"
+            href={`https://wa.me/918238599999?text=${encodeURIComponent('Hello Hotel Holiston! I would like to book a room. Please share your availability. Thank you!')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-8 py-4 rounded-full text-base font-semibold tracking-wide uppercase transition-all duration-300 hover:shadow-lg hover:shadow-green-500/30 hover:scale-105"
             style={{
               fontFamily: 'var(--font-jost)',
-              background: 'linear-gradient(135deg, #C9A84C, #E4C56A)',
-              color: '#4A0E0E',
+              background: 'linear-gradient(135deg, #25D366, #128C7E)',
+              color: '#FFFFFF',
             }}
           >
+            <MessageCircle size={18} />
             Book Now
           </a>
           <a

@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Snowflake, BedDouble, Wifi, Tv, Droplets, Crown, Maximize, Sparkles, UserPlus } from 'lucide-react';
+import { Snowflake, BedDouble, Wifi, Tv, Droplets, Crown, Maximize, Sparkles, UserPlus, MessageCircle } from 'lucide-react';
 
 const rooms = [
   {
     name: 'Deluxe Double Bed AC',
     price: '₹2,500',
-    per: '/night',
+    per: 'per night + GST',
     badge: 'Most Popular',
     badgeColor: 'bg-gold text-maroon-dark',
     image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80',
@@ -22,7 +22,7 @@ const rooms = [
   {
     name: 'Executive Deluxe Double Bed AC',
     price: '₹3,000',
-    per: '/night',
+    per: 'per night + GST',
     badge: 'Premium',
     badgeColor: 'bg-maroon text-white',
     image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80',
@@ -37,7 +37,7 @@ const rooms = [
   {
     name: 'Family Triple Bed AC',
     price: '₹3,500',
-    per: '/night',
+    per: 'per night + GST',
     badge: 'Family Choice',
     badgeColor: 'bg-maroon-light text-white',
     image: 'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=600&q=80',
@@ -52,7 +52,7 @@ const rooms = [
   {
     name: 'Royal Family Four Bed AC',
     price: '₹4,500',
-    per: '/night',
+    per: 'per night + GST',
     badge: 'Royal Suite',
     badgeColor: 'bg-gradient-to-r from-gold to-gold-light text-maroon-dark',
     image: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80',
@@ -67,7 +67,7 @@ const rooms = [
   {
     name: 'Extra Person / Bed',
     price: '₹800',
-    per: '/person',
+    per: 'per person + GST',
     badge: 'Add-on',
     badgeColor: 'bg-text-mid text-white',
     image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80',
@@ -183,21 +183,20 @@ export default function RoomsSection() {
                   ))}
                 </div>
 
-                {/* CTA */}
+                {/* CTA - WhatsApp Booking */}
                 <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="block w-full text-center py-3 rounded-full text-sm font-semibold tracking-wide uppercase transition-all duration-300 hover:shadow-lg"
+                  href={`https://wa.me/918238599999?text=${encodeURIComponent(`Hello Hotel Holiston!\n\nI would like to book a room:\n\n🏨 Room: ${room.name}\n💰 Price: ${room.price} ${room.per}\n\nPlease share your availability and confirm the booking. Thank you!`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-full text-sm font-semibold tracking-wide uppercase transition-all duration-300 hover:shadow-lg hover:scale-[1.02]"
                   style={{
                     fontFamily: 'var(--font-jost)',
-                    background: 'linear-gradient(135deg, #C9A84C, #E4C56A)',
-                    color: '#4A0E0E',
+                    background: 'linear-gradient(135deg, #25D366, #128C7E)',
+                    color: '#FFFFFF',
                   }}
                 >
-                  Book This Room
+                  <MessageCircle size={16} />
+                  Book via WhatsApp
                 </a>
               </div>
             </div>

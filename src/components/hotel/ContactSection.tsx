@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { MapPin, Phone, Mail, Send, CheckCircle } from 'lucide-react';
+import { MapPin, Phone, Mail, MessageCircle } from 'lucide-react';
 
 const roomTypes = [
   'Deluxe Double Bed AC',
@@ -13,7 +13,6 @@ const roomTypes = [
 
 export default function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
@@ -44,19 +43,27 @@ export default function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({
-        fullName: '',
-        phone: '',
-        email: '',
-        checkIn: '',
-        checkOut: '',
-        roomType: '',
-        message: '',
-      });
-    }, 3500);
+
+    // Build WhatsApp message with form data
+    const lines = [
+      'Hello Hotel Holiston!',
+      '',
+      'I would like to make a booking enquiry:',
+      '',
+      `👤 Name: ${formData.fullName}`,
+      `📞 Phone: ${formData.phone}`,
+      `✉️ Email: ${formData.email}`,
+    ];
+
+    if (formData.checkIn) lines.push(`📅 Check-In: ${formData.checkIn}`);
+    if (formData.checkOut) lines.push(`📅 Check-Out: ${formData.checkOut}`);
+    if (formData.roomType) lines.push(`🏨 Room Type: ${formData.roomType}`);
+    if (formData.message) lines.push(`💬 Message: ${formData.message}`);
+
+    lines.push('', 'Please confirm availability. Thank you!');
+
+    const whatsappUrl = `https://wa.me/918238599999?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(whatsappUrl, '_blank');
   };
 
   const handleChange = (
@@ -180,24 +187,6 @@ export default function ContactSection() {
           {/* Right: Contact Form */}
           <div className="reveal-right">
             <div className="bg-white rounded-2xl p-6 lg:p-8 shadow-md border border-cream-dark">
-              {submitted ? (
-                <div className="flex flex-col items-center justify-center py-16 text-center">
-                  <CheckCircle className="text-green-500 mb-4" size={56} />
-                  <h3
-                    className="text-2xl font-serif font-bold text-text-dark mb-2"
-                    style={{ fontFamily: 'var(--font-cormorant)' }}
-                  >
-                    Thank You!
-                  </h3>
-                  <p
-                    className="text-text-mid text-sm"
-                    style={{ fontFamily: 'var(--font-jost)' }}
-                  >
-                    Your message has been sent successfully. We&apos;ll get back to you
-                    shortly.
-                  </p>
-                </div>
-              ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <h3
                     className="text-2xl font-serif font-bold text-text-dark mb-6"
@@ -335,25 +324,24 @@ export default function ContactSection() {
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-full text-base font-semibold tracking-wide uppercase flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-lg hover:shadow-gold/20"
+                    className="w-full py-3.5 rounded-full text-base font-semibold tracking-wide uppercase flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/20 hover:scale-[1.02]"
                     style={{
                       fontFamily: 'var(--font-jost)',
-                      background: 'linear-gradient(135deg, #C9A84C, #E4C56A)',
-                      color: '#4A0E0E',
+                      background: 'linear-gradient(135deg, #25D366, #128C7E)',
+                      color: '#FFFFFF',
                     }}
                   >
-                    <Send size={16} />
-                    Send Message
+                    <MessageCircle size={18} />
+                    Send via WhatsApp
                   </button>
 
                   <p
                     className="text-text-light text-xs text-center"
                     style={{ fontFamily: 'var(--font-jost)' }}
                   >
-                    We&apos;ll respond within 2 hours
+                    Your enquiry will be sent directly to our WhatsApp for quick response
                   </p>
                 </form>
-              )}
             </div>
           </div>
         </div>
